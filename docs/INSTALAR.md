@@ -161,6 +161,15 @@ y espera a que yapa arranque. **Si no arranca, vuelve solo a la versión anterio
 Limitación: las migraciones de la base solo avanzan; si la versión nueva ya migró y falla, restaura el respaldo con
 `./yapa.sh restore backups/<carpeta>`.
 
+**¿Y desde el panel?** El botón «Actualizar ahora» del aviso funciona cuando el servidor tiene activado su agente (una sola vez):
+
+```bash
+./yapa.sh enable-auto-update     # revisa cada minuto si el panel pidió actualizar (cron); ./yapa.sh disable-auto-update lo quita
+```
+
+El panel solo deja la petición; quien ejecuta `./yapa.sh update` (con las mismas verificaciones y vuelta atrás) es ese agente en
+el servidor. El respaldo previo se hace siempre, salvo que desmarques «Hacer respaldo antes de actualizar» al confirmar; la carpeta del respaldo se muestra en el resultado. yapa no tiene acceso a Docker. Necesita `cron`, `flock` y `curl`/`unzip` en el servidor.
+
 > **Una sola vez, si vienes de la `0.1.3` o anterior:** su `update` solo baja la imagen. Reemplaza primero `yapa.sh` por
 > el de la versión nueva y desde entonces `update` se encarga de todo:
 >
