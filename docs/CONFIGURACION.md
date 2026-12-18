@@ -112,7 +112,8 @@ yapa no firma comprobantes: los envía a **FiscalEngine** (servicio externo), qu
 
 | Variable | Qué hace | Por defecto |
 |---|---|---|
-| `FISCALENGINE_BASE_URL` | Dirección de la API de FiscalEngine | — |
+| `FISCALENGINE_BASE_URL` | Dirección de la API de FiscalEngine (también editable desde el panel de plataforma, que tiene prioridad) | `https://api-fiscalengine.gocloud.pe` |
+| `FISCALENGINE_ADMIN_API_KEY` | Opcional. Solo para quien opera FiscalEngine: permite activar el servicio gestionado y pasar a producción desde yapa | — |
 | `FISCALENGINE_RESELLER_API_KEY` | Llave de *reseller*: da de alta tu empresa automáticamente en FiscalEngine | — |
 | `FISCALENGINE_WEBHOOK_BASE_URL` | Dirección pública de tu yapa para que FiscalEngine avise los resultados. Vacío = yapa consulta cada 2 min | — |
 | `FISCALENGINE_DEMO_TENANT_KEY` | (solo instalador) llave del tenant BETA que usa la empresa demo | — |
